@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №5 — ООП в JavaScript (ES6 класи)</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .uml-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .uml-box {
+      background: var(--surface-warm);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .uml-box__name {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .uml-box__ext {
+      font-size: 12px;
+      color: var(--teal);
+      font-family: var(--font-mono);
+      margin-bottom: 6px;
+    }
+    .uml-box__fields {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <nav class="subpage-bar">
+    <div class="subpage-bar__inner">
+      <div class="subpage-crumbs">
+        <a href="../index.html">← Портфоліо</a>
+        <span>/</span>
+        <span>Лабораторна робота №5</span>
+      </div>
+      <a href="https://github.com/mkozak2024-bit/web-it-college/tree/main/lab5" target="_blank" rel="noopener noreferrer" class="btn-outline">Код на GitHub ↗</a>
+    </div>
+  </nav>
+
+  <main class="subpage-wrap">
+    <header class="subpage-hero">
+      <span class="hero-kicker">ES6 Classes & Modules · Козак Максим (КН-310, ID #12)</span>
+      <h1>Проєктування системи класів у JavaScript</h1>
+      <p>Модульна реалізація спадкування, композиції та інкапсуляції даних для систем «Онлайн-магазин» та «Навчальні курси».</p>
+    </header>
+
+    <section class="paper-panel">
+      <h2>Варіант 2 — Система онлайн-магазину</h2>
+      <div class="uml-grid">
+        <div class="uml-box">
+          <div class="uml-box__name">class Product</div>
+          <ul class="uml-box__fields">
+            <li>name, price, category</li>
+            <li>getInfo()</li>
+          </ul>
+        </div>
+        <div class="uml-box">
+          <div class="uml-box__name">class User</div>
+          <ul class="uml-box__fields">
+            <li>name, email</li>
+            <li>getInfo()</li>
+          </ul>
+        </div>
+        <div class="uml-box">
+          <div class="uml-box__name">class Customer</div>
+          <div class="uml-box__ext">extends User</div>
+          <ul class="uml-box__fields">
+            <li>orders[]</li>
+            <li>addOrder(), viewOrders()</li>
+          </ul>
+        </div>
+        <div class="uml-box">
+          <div class="uml-box__name">class Order</div>
+          <ul class="uml-box__fields">
+            <li>orderId, products[]</li>
+            <li>calculateTotal(), getInfo()</li>
+          </ul>
+        </div>
+      </div>
+      <pre class="mono-box" id="shop-output">Завантаження модулів...</pre>
+    </section>
+
+    <section class="paper-panel">
+      <h2>Варіант 1 — Система управління курсами</h2>
+      <div class="uml-grid">
+        <div class="uml-box">
+          <div class="uml-box__name">class Person</div>
+          <ul class="uml-box__fields">
+            <li>name, age</li>
+            <li>getInfo()</li>
+          </ul>
+        </div>
+        <div class="uml-box">
+          <div class="uml-box__name">class Teacher</div>
+          <div class="uml-box__ext">extends Person</div>
+          <ul class="uml-box__fields">
+            <li>courses[]</li>
+            <li>addCourse(), getInfo()</li>
+          </ul>
+        </div>
+        <div class="uml-box">
+          <div class="uml-box__name">class Student</div>
+          <div class="uml-box__ext">extends Person</div>
+          <ul class="uml-box__fields">
+            <li>enrolledCourses[]</li>
+            <li>enrollCourse(), getInfo()</li>
+          </ul>
+        </div>
+        <div class="uml-box">
+          <div class="uml-box__name">class Course</div>
+          <ul class="uml-box__fields">
+            <li>title, students[]</li>
+            <li>addStudent(), getInfo()</li>
+          </ul>
+        </div>
+      </div>
+      <pre class="mono-box" id="course-output">Завантаження модулів...</pre>
+    </section>
+  </main>
+
+  <script type="module" src="index.js"></script>
+</body>
+</html>
