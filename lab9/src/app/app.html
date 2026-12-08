@@ -1,0 +1,160 @@
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="topbar__left">
+      <a href="../../../../index.html" class="topbar__back">← Портфоліо</a>
+      <h1 class="topbar__title">Лабораторна №9 · Angular 21 SPA · Студент #{{ USER_ID }}</h1>
+    </div>
+    <a
+      href="https://github.com/mkozak2024-bit/web-it-college/tree/main/lab9"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="topbar__gh"
+    >
+      GitHub ↗
+    </a>
+  </div>
+</header>
+
+<main class="board-shell">
+  <section class="editor-panel">
+    <h2 class="editor-panel__title">
+      {{ isEditing() ? 'Редагування завдання' : 'Нове завдання (Angular)' }}
+    </h2>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="field">
+        <label class="field__label" for="title">Назва</label>
+        <input
+          class="field__input"
+          id="title"
+          name="title"
+          type="text"
+          required
+          [ngModel]="title()"
+          (ngModelChange)="title.set($event)"
+          placeholder="Введіть назву завдання"
+        />
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="description">Опис</label>
+        <textarea
+          class="field__textarea"
+          id="description"
+          name="description"
+          [ngModel]="description()"
+          (ngModelChange)="description.set($event)"
+          placeholder="Деталі завдання..."
+        ></textarea>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label class="field__label" for="tag">Категорія</label>
+          <select
+            class="field__select"
+            id="tag"
+            name="tag"
+            [ngModel]="tag()"
+            (ngModelChange)="tag.set($event)"
+          >
+            <option value="Навчання">Навчання</option>
+            <option value="Практика">Практика</option>
+            <option value="Робота">Робота</option>
+            <option value="Особисте">Особисте</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="deadline">Дедлайн</label>
+          <input
+            class="field__input"
+            id="deadline"
+            name="deadline"
+            type="date"
+            [ngModel]="deadline()"
+            (ngModelChange)="deadline.set($event)"
+          />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="btn"
+          [class.btn--primary]="!isEditing()"
+          [class.btn--edit-mode]="isEditing()"
+        >
+          {{ isEditing() ? 'Оновити задачу' : 'Додати задачу' }}
+        </button>
+        <button type="button" class="btn btn--reset" (click)="resetForm()">Скинути</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <div class="feed-header">
+      <h2 class="feed-header__title">Завдання · RxJS + Signals</h2>
+      <div class="feed-controls">
+        <button
+          type="button"
+          class="pill-toggle"
+          [class.is-active]="!onlyMine()"
+          (click)="onlyMine.set(false)"
+        >
+          Усі ({{ todos().length }})
+        </button>
+        <button
+          type="button"
+          class="pill-toggle"
+          [class.is-active]="onlyMine()"
+          (click)="onlyMine.set(true)"
+        >
+          Тільки мої (#{{ USER_ID }})
+        </button>
+      </div>
+    </div>
+
+    @if (isLoading()) {
+      <div class="loading-banner">Завантаження завдань з MockAPI...</div>
+    }
+
+    <div class="task-feed">
+      @for (task of visibleTodos(); track task.id) {
+        <article class="task-card" [class.task-card--done]="task.isDone">
+          <div class="task-card__head">
+            <h3 class="task-card__title">{{ task.title }}</h3>
+            <span class="task-card__tag">{{ task.tag || 'Загальне' }}</span>
+          </div>
+
+          <p class="task-card__desc">{{ task.description }}</p>
+
+          <div class="task-card__meta">
+            <span>ID: <strong>{{ task.id }}</strong></span>
+            <span>Студент: <strong>#{{ task.userId }}</strong></span>
+            <span>Термін: <strong>{{ task.deadline || 'Без терміну' }}</strong></span>
+            <span class="task-card__status">{{ task.isDone ? 'Виконано' : 'У роботі' }}</span>
+          </div>
+
+          <div class="task-card__actions">
+            <button type="button" class="btn btn--complete" (click)="toggleDone(task)">
+              {{ task.isDone ? 'Повернути' : 'Виконано' }}
+            </button>
+            <button type="button" class="btn btn--edit" (click)="editTask(task)">
+              Редагувати
+            </button>
+            <button type="button" class="btn btn--delete" (click)="deleteTask(task.id)">
+              Видалити
+            </button>
+          </div>
+        </article>
+      } @empty {
+        @if (!isLoading()) {
+          <div class="task-card">
+            <p class="task-card__desc" style="margin: 0">Завдань для обраного фільтра поки немає.</p>
+          </div>
+        }
+      }
+    </div>
+  </section>
+</main>

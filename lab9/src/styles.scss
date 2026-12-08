@@ -1,0 +1,35 @@
+:root {
+  --paper: #f6f2eb;
+  --paper-alt: #efe9df;
+  --surface: #ffffff;
+  --surface-warm: #fdfbf7;
+  --ink: #1c1917;
+  --ink-muted: #57534e;
+  --border: #e5ddd2;
+  --border-strong: #cfc4b4;
+  --accent: #c84b31;
+  --accent-hover: #a83a22;
+  --teal: #1d6f5b;
+  --teal-soft: #e6f4f0;
+  --ochre: #b45309;
+  --ochre-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  min-height: 100vh;
+}
