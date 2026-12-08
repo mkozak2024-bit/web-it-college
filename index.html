@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web-програмування — Козак Максим (КН-310)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="studio-shell">
+    <aside class="studio-sidebar">
+      <div class="brand-row">
+        <div class="brand-monogram">MK</div>
+        <div>
+          <h1 class="brand-name">Козак Максим</h1>
+          <div class="brand-meta">КН-310 · ID #12</div>
+        </div>
+      </div>
+
+      <p class="sidebar-desc">
+        ВСП «Фаховий коледж інформаційних технологій НУ "Львівська політехніка"» — практичні та лабораторні роботи з дисципліни <strong>Web-програмування</strong>.
+      </p>
+
+      <div class="stat-strip">
+        <div class="stat-box">
+          <span class="stat-val">9</span>
+          <span class="stat-label">Лабораторних</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-val">2026</span>
+          <span class="stat-label">Навч. рік</span>
+        </div>
+      </div>
+
+      <p class="filter-heading">Категорії робіт</p>
+      <nav class="filter-nav" id="categoryFilter" aria-label="Фільтр лабораторних робіт">
+        <button type="button" class="filter-btn is-active" data-filter="all">
+          <span>Усі роботи</span>
+          <span class="filter-count">09</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="core">
+          <span>Верстка та JS</span>
+          <span class="filter-count">04</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="spa">
+          <span>API, TS & Angular</span>
+          <span class="filter-count">03</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="backend">
+          <span>Node.js & REST API</span>
+          <span class="filter-count">02</span>
+        </button>
+      </nav>
+
+      <a class="sidebar-repo-btn" href="https://github.com/mkozak2024-bit/web-it-college" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        <span>Репозиторій на GitHub</span>
+      </a>
+    </aside>
+
+    <main>
+      <header class="studio-hero">
+        <span class="hero-kicker">Портфоліо курсу · 3-й курс</span>
+        <h2 class="hero-title">Каталог лабораторних робіт з Web-програмування</h2>
+        <p class="hero-subtitle">
+          Повний цикл веброзробки: від адаптивних CSS Grid/SCSS макетів і чистого JavaScript до TypeScript, Angular 21 SPA та власного REST API на Node.js / Express.js зі Swagger UI.
+        </p>
+      </header>
+
+      <section class="bento-grid" id="labsGrid">
+        <article class="work-card" data-category="core">
+          <div>
+            <div class="work-top">
+              <span class="work-num">03</span>
+              <span class="work-cat">Верстка</span>
+            </div>
+            <h3 class="work-title">Адаптивна сітка CSS Grid та препроцесор SCSS</h3>
+            <p class="work-desc">Відтворення новинного блоку з адаптивними брейкпоінтами (1 / 2 / 4 колонки), SCSS-міксинами та мапою точок перелому.</p>
+            <div class="chip-row">
+              <span class="chip">CSS Grid</span>
+              <span class="chip">SCSS</span>
+              <span class="chip">Responsive</span>
+            </div>
+          </div>
+          <div class="work-footer">
+            <a href="lab3/index.html" class="btn-editorial">Відкрити ↗</a>
+            <a href="https://github.com/mkozak2024-bit/web-it-college/tree/main/lab3" target="_blank" rel="noopener noreferrer" class="btn-outline">Код</a>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="core">
+          <div>
+            <div class="work-top">
+              <span class="work-num">04</span>
+              <span class="work-cat">JavaScript</span>
+            </div>
+            <h3 class="work-title">Функції, рекурсія, замикання та колбеки</h3>
+            <p class="work-desc">Функціональні вирази, стрілочні функції, рекурсивні ряди, фабрики функцій та функції вищого порядку з інтерактивним запуском.</p>
+            <div class="chip-row">
+              <span class="chip">ES6+</span>
+              <span class="chip">Closures</span>
+              <span class="chip">Recursion</span>
+            </div>
+          </div>
+          <div class="work-footer">
+            <a href="lab4/index.html" class="btn-editorial">Відкрити ↗</a>
+            <a href="https://github.com/mkozak2024-bit/web-it-college/tree/main/lab4" target="_blank" rel="noopener noreferrer" class="btn-outline">Код</a>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="core">
+          <div>
+            <div class="work-top">
+              <span class="work-num">05</span>
+              <span class="work-cat">ООП</span>
+            </div>
+            <h3 class="work-title">Проєктування системи класів ES6</h3>
+            <p class="work-desc">Модульна архітектура класів зі спадкуванням та інкапсуляцією для онлайн-магазину й системи навчальних курсів.</p>
+            <div class="chip-row">
+              <span class="chip">ES Modules</span>
+              <span class="chip">Classes</span>
+              <span class="chip">Inheritance</span>
+            </div>
+          </div>
+          <div class="work-footer">
+            <a href="lab5/index.html" class="btn-editorial">Відкрити ↗</a>
+            <a href="https://github.com/mkozak2024-bit/web-it-college/tree/main/lab5" target="_blank" rel="noopener noreferrer" class="btn-outline">Код</a>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="core">
+          <div>
+            <div class="work-top">
+              <span class="work-num">06</span>
+              <span class="work-cat">DOM & Events</span>
+            </div>
+            <h3 class="work-title">Інтерактивний менеджер завдань (DOM)</h3>
+            <p class="work-desc">Додавання, редагування, виконання та видалення карток завдань через <code>&lt;template&gt;</code> і делегування подій.</p>
+            <div class="chip-row">
+              <span class="chip">DOM API</span>
+              <span class="chip">Delegation</span>
+              <span class="chip">SVG Sprite</span>
+            </div>
+          </div>
+          <div class="work-footer">
+            <a href="lab6/index.html" class="btn-editorial">Відкрити ↗</a>
+            <a href="https://github.com/mkozak2024-bit/web-it-college/tree/main/lab6" target="_blank" rel="noopener noreferrer" class="btn-outline">Код</a>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="spa">
+          <div>
+            <div class="work-top">
+              <span class="work-num">07</span>
+              <span class="work-cat work-cat--spa">Fetch API</span>
+            </div>
+            <h3 class="work-title">Робота з публічним REST API (MockAPI)</h3>
+            <p class="work-desc">Асинхронний CRUD через <code>fetch()</code> та <code>async/await</code> із прив’язкою до <code>userId: 12</code> і фільтрацією завдань.</p>
+            <div class="chip-row">
+              <span class="chip">Fetch API</span>
+              <span class="chip">Async/Await</span>
+              <span class="chip">ID #12</span>
+            </div>
+          </div>
+          <div class="work-footer">
+            <a href="lab7/index.html" class="btn-editorial">Відкрити ↗</a>
+            <a href="https://github.com/mkozak2024-bit/web-it-college/tree/main/lab7" target="_blank" rel="noopener noreferrer" class="btn-outline">Код</a>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="spa">
+          <div>
+            <div class="work-top">
+              <span class="work-num">08</span>
+              <span class="work-cat work-cat--spa">TypeScript</span>
+            </div>
+            <h3 class="work-title">TypeScript, Webpack та патерн Repository</h3>
+            <p class="work-desc">Типізована модель <code>Todo</code>, інтерфейс репозиторію, реалізація <code>ApiTodoRepository</code> та збірка через Webpack + SCSS.</p>
+            <div class="chip-row">
+              <span class="chip">TypeScript</span>
+              <span class="chip">Webpack 5</span>
+              <span class="chip">Repository</span>
+            </div>
+          </div>
+          <div class="work-footer">
+            <a href="lab8/index.html" class="btn-editorial">Відкрити ↗</a>
+            <a href="https://github.com/mkozak2024-bit/web-it-college/tree/main/lab8" target="_blank" rel="noopener noreferrer" class="btn-outline">Код</a>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="spa">
+          <div>
+            <div class="work-top">
+              <span class="work-num">09</span>
+              <span class="work-cat work-cat--spa">Angular SPA</span>
+            </div>
+            <h3 class="work-title">SPA-застосунок Todo List на Angular 21</h3>
+            <p class="work-desc">Standalone-компоненти, реактивні Signals, сервіс <code>TodoService</code> з <code>HttpClient</code> та RxJS для взаємодії з API.</p>
+            <div class="chip-row">
+              <span class="chip">Angular 21</span>
+              <span class="chip">Signals</span>
+              <span class="chip">RxJS</span>
+            </div>
+          </div>
+          <div class="work-footer">
+            <a href="lab9/dist/lab9/browser/index.html" class="btn-editorial">Відкрити ↗</a>
+            <a href="https://github.com/mkozak2024-bit/web-it-college/tree/main/lab9" target="_blank" rel="noopener noreferrer" class="btn-outline">Код</a>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="backend">
+          <div>
+            <div class="work-top">
+              <span class="work-num">10</span>
+              <span class="work-cat work-cat--backend">Node.js HTTP</span>
+            </div>
+            <h3 class="work-title">Серверний застосунок на чистому Node.js</h3>
+            <p class="work-desc">Власний HTTP-сервер на базі модуля <code>http</code>, ES Modules, налаштування CORS, віддача JSON і вебклієнт тестування.</p>
+            <div class="chip-row">
+              <span class="chip">Node.js</span>
+              <span class="chip">HTTP Module</span>
+              <span class="chip">CORS</span>
+            </div>
+          </div>
+          <div class="work-footer">
+            <a href="lab10/index.html" class="btn-editorial">Відкрити ↗</a>
+            <a href="https://github.com/mkozak2024-bit/web-it-college/tree/main/lab10" target="_blank" rel="noopener noreferrer" class="btn-outline">Код</a>
+          </div>
+        </article>
+
+        <article class="work-card work-card--wide" data-category="backend">
+          <div>
+            <div class="work-top">
+              <span class="work-num">11</span>
+              <span class="work-cat work-cat--backend">Express + Swagger</span>
+            </div>
+            <h3 class="work-title">Розробка та документування CRUD REST API на Express.js</h3>
+            <p class="work-desc">Повний набір маршрутів <code>GET / POST / PUT / DELETE</code> для ресурсу <code>TodoItem</code> (<code>userId: 12</code>), валідація вхідних даних, HTTP-статуси <code>200/201/204/400/404</code> та інтерактивна документація OpenAPI 3.0 / Swagger UI на <code>/api-docs</code>.</p>
+            <div class="chip-row">
+              <span class="chip">Express.js 5</span>
+              <span class="chip">Swagger UI</span>
+              <span class="chip">OpenAPI 3.0</span>
+              <span class="chip">Full CRUD</span>
+              <span class="chip">Render Ready</span>
+            </div>
+          </div>
+          <div class="work-footer">
+            <a href="lab11/index.html" class="btn-editorial">Відкрити клієнт і документацію ↗</a>
+            <a href="https://github.com/mkozak2024-bit/web-it-college/tree/main/lab11" target="_blank" rel="noopener noreferrer" class="btn-outline">Вихідний код</a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <footer class="studio-footer">
+    <span>© 2026 Козак Максим · Група КН-310 (ID #12)</span>
+    <a href="https://github.com/mkozak2024-bit/web-it-college" target="_blank" rel="noopener noreferrer">github.com/mkozak2024-bit/web-it-college ↗</a>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('#categoryFilter .filter-btn');
+    const cards = document.querySelectorAll('#labsGrid .work-card');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const filter = btn.dataset.filter;
+
+        cards.forEach((card) => {
+          const visible = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('is-hidden', !visible);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

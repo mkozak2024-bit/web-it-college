@@ -1,0 +1,14 @@
+{
+  "name": "web-it-college-kozak",
+  "version": "1.0.0",
+  "description": "Лабораторні роботи з Web-програмування — Козак Максим (КН-310)",
+  "scripts": {
+    "build:lab3": "sass lab3/scss/styles.scss lab3/css/styles.css --style=expanded",
+    "watch:lab3": "sass --watch lab3/scss/styles.scss:lab3/css/styles.css"
+  },
+  "author": "Козак Максим (КН-310)",
+  "license": "ISC",
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}
