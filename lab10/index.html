@@ -81,9 +81,9 @@
     <section class="paper-panel">
       <h2>Тестування HTTP-ендпоінтів</h2>
       <div class="switcher-bar">
-        <input type="text" id="serverUrl" class="url-input" value="http://localhost:3000" placeholder="http://localhost:3000 або https://...onrender.com">
+        <input type="text" id="serverUrl" class="url-input" value="https://kozak-web-lab10.onrender.com" placeholder="https://...onrender.com або http://localhost:3000">
+        <button type="button" class="btn-editorial" style="background: var(--teal);" onclick="setUrl('https://kozak-web-lab10.onrender.com')">Render Live</button>
         <button type="button" class="btn-outline" onclick="setUrl('http://localhost:3000')">Локальний</button>
-        <button type="button" class="btn-outline" onclick="setUrl('https://kozak-web-lab10.onrender.com')">Render Cloud</button>
       </div>
 
       <div class="route-item">
@@ -123,13 +123,16 @@
     </section>
 
     <section class="paper-panel">
-      <h2>Локальний запуск та деплой на Render</h2>
+      <h2>Активний сервіс на Render.com</h2>
+      <p style="margin: 0 0 8px; font-size: 14px;">
+        Публічний сервер: <a href="https://kozak-web-lab10.onrender.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">https://kozak-web-lab10.onrender.com ↗</a>
+      </p>
+      <p style="margin: 0 0 14px; font-size: 14px;">
+        JSON API: <a href="https://kozak-web-lab10.onrender.com/api/v1/todoItem" target="_blank" rel="noopener noreferrer" style="color:var(--teal); font-weight:600;">https://kozak-web-lab10.onrender.com/api/v1/todoItem ↗</a>
+      </p>
       <pre class="mono-box">cd lab10
 npm start
 # http://localhost:3000/api/v1/todoItem</pre>
-      <p style="margin: 12px 0 0; font-size: 14px; color: var(--ink-muted);">
-        Для розгортання на Render.com у репозиторії підготовлено кореневий <code>render.yaml</code> (Root Directory: <code>lab10</code>, Start Command: <code>node server.js</code>).
-      </p>
     </section>
   </main>
 
@@ -165,6 +168,7 @@ npm start
         bodyEl.textContent = `Сервер недоступний за адресою ${fullUrl}.\nЗапустіть "npm start" у lab10 або підключіть Render URL.\n${err.message}`;
       }
     }
+    window.addEventListener('DOMContentLoaded', () => callApi('/api/v1/todoItem'));
   </script>
 </body>
 </html>

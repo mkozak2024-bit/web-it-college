@@ -111,9 +111,9 @@
       <h2>Інтерактивний CRUD-клієнт</h2>
 
       <div class="switcher-bar">
-        <input type="text" id="serverUrl" class="url-input" value="http://localhost:3000" placeholder="http://localhost:3000 або https://...onrender.com">
+        <input type="text" id="serverUrl" class="url-input" value="https://kozak-web-lab11.onrender.com" placeholder="https://...onrender.com або http://localhost:3000">
+        <button type="button" class="btn-editorial" style="background: var(--accent);" onclick="setUrl('https://kozak-web-lab11.onrender.com')">Render Live</button>
         <button type="button" class="btn-outline" onclick="setUrl('http://localhost:3000')">Локальний</button>
-        <button type="button" class="btn-outline" onclick="setUrl('https://kozak-web-lab11.onrender.com')">Render Cloud</button>
         <button type="button" class="btn-editorial" style="background: var(--teal);" onclick="openDocs()">Swagger UI (/api-docs) ↗</button>
       </div>
 
@@ -188,7 +188,13 @@
     </section>
 
     <section class="paper-panel">
-      <h2>Запуск та розгортання</h2>
+      <h2>Активний сервіс на Render.com</h2>
+      <p style="margin: 0 0 8px; font-size: 14px;">
+        Swagger UI: <a href="https://kozak-web-lab11.onrender.com/api-docs" target="_blank" rel="noopener noreferrer" style="color:var(--teal); font-weight:600;">https://kozak-web-lab11.onrender.com/api-docs ↗</a>
+      </p>
+      <p style="margin: 0 0 14px; font-size: 14px;">
+        REST API: <a href="https://kozak-web-lab11.onrender.com/api/v1/todoItem" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">https://kozak-web-lab11.onrender.com/api/v1/todoItem ↗</a>
+      </p>
       <pre class="mono-box">cd lab11
 npm install
 npm run dev
@@ -244,6 +250,7 @@ npm run dev
         bodyEl.textContent = `Не вдалося підключитися до ${fullUrl}\n${err.message}`;
       }
     }
+    window.addEventListener('DOMContentLoaded', () => runReq('GET', '/api/v1/todoItem'));
   </script>
 </body>
 </html>
