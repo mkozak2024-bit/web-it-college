@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №8 — TypeScript + Webpack + Repository</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__left">
+        <a href="../index.html" class="topbar__back">← Портфоліо</a>
+        <h1 class="topbar__title" id="mainHeader">Лабораторна №8 · TypeScript + Webpack</h1>
+      </div>
+      <a href="https://github.com/mkozak2024-bit/web-it-college/tree/main/lab8" target="_blank" rel="noopener noreferrer" class="topbar__gh">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="board-shell">
+    <section class="editor-panel">
+      <h2 class="editor-panel__title">Керування завданням (TS)</h2>
+      <form id="todoForm">
+        <div class="field">
+          <label class="field__label" for="title">Назва</label>
+          <input class="field__input" type="text" id="title" name="title" required placeholder="Введіть назву завдання">
+        </div>
+        <div class="field">
+          <label class="field__label" for="description">Опис</label>
+          <textarea class="field__textarea" id="description" name="description" placeholder="Деталі завдання..."></textarea>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label class="field__label" for="tag">Категорія</label>
+            <select class="field__select" id="tag" name="tag">
+              <option value="Навчання">Навчання</option>
+              <option value="Практика">Практика</option>
+              <option value="Робота">Робота</option>
+              <option value="Особисте">Особисте</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="deadline">Дедлайн</label>
+            <input class="field__input" type="date" id="deadline" name="deadline">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary">
+            <svg class="btn__icon"><use href="img/sprite.svg#icon-save"></use></svg>
+            <span>Додати задачу</span>
+          </button>
+          <button type="reset" class="btn btn--reset">
+            <svg class="btn__icon"><use href="img/sprite.svg#icon-reset"></use></svg>
+            <span>Скинути</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <div class="feed-header">
+        <h2 class="feed-header__title">Список через ApiTodoRepository</h2>
+        <div class="feed-controls">
+          <button type="button" id="filterAll" class="pill-toggle is-active">Усі</button>
+          <button type="button" id="filterMine" class="pill-toggle">Тільки мої (#12)</button>
+        </div>
+      </div>
+      <div id="loadingIndicator" class="loading-banner">Завантаження даних з ApiTodoRepository...</div>
+      <div id="todoList" class="task-feed"></div>
+    </section>
+  </main>
+
+  <template id="task-template">
+    <article class="task-card">
+      <div class="task-card__head">
+        <h3 class="task-card__title"></h3>
+        <span class="task-card__tag"></span>
+      </div>
+      <p class="task-card__desc"></p>
+      <div class="task-card__meta">
+        <span>ID: <strong class="task-card__id"></strong></span>
+        <span>Студент: #<strong class="task-card__userid"></strong></span>
+        <span>Термін: <strong class="task-card__deadline"></strong></span>
+        <span>Створено: <strong class="task-card__created"></strong></span>
+        <span class="task-card__status"></span>
+      </div>
+      <div class="task-card__actions">
+        <button type="button" class="btn btn--complete">
+          <svg class="btn__icon"><use href="img/sprite.svg#icon-checked"></use></svg>
+          <span>Виконано</span>
+        </button>
+        <button type="button" class="btn btn--edit">
+          <svg class="btn__icon"><use href="img/sprite.svg#icon-edit"></use></svg>
+          <span>Редагувати</span>
+        </button>
+        <button type="button" class="btn btn--delete">
+          <svg class="btn__icon"><use href="img/sprite.svg#icon-delete"></use></svg>
+          <span>Видалити</span>
+        </button>
+      </div>
+    </article>
+  </template>
+
+  <script src="dist/bundle.js"></script>
+</body>
+</html>
