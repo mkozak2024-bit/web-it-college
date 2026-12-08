@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №11 — Express.js CRUD REST API & Swagger UI</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .switcher-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--surface-warm);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .url-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: #fff;
+    }
+    .id-box {
+      width: 68px;
+      padding: 7px 10px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .route-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 10px;
+    }
+    .method-pill {
+      display: inline-block;
+      min-width: 64px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 5px;
+      margin-right: 8px;
+    }
+    .pill-get { background: var(--teal-soft); color: var(--teal); }
+    .pill-post { background: #dcfce7; color: #166534; }
+    .pill-put { background: var(--ochre-soft); color: var(--ochre); }
+    .pill-del { background: var(--danger-soft); color: var(--danger); }
+    .route-path {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+    .json-area {
+      width: 100%;
+      min-height: 148px;
+      padding: 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: var(--surface-warm);
+      color: var(--ink);
+      resize: vertical;
+    }
+    .inline-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .preview-pane { display: none; margin-top: 16px; }
+    .preview-pane.is-open { display: block; }
+  </style>
+</head>
+<body>
+  <nav class="subpage-bar">
+    <div class="subpage-bar__inner">
+      <div class="subpage-crumbs">
+        <a href="../index.html">← Портфоліо</a>
+        <span>/</span>
+        <span>Лабораторна робота №11</span>
+      </div>
+      <a href="https://github.com/mkozak2024-bit/web-it-college/tree/main/lab11" target="_blank" rel="noopener noreferrer" class="btn-outline">Код на GitHub ↗</a>
+    </div>
+  </nav>
+
+  <main class="subpage-wrap">
+    <header class="subpage-hero">
+      <span class="hero-kicker">Express.js 5 + OpenAPI 3.0 · Козак Максим (КН-310, ID #12)</span>
+      <h1>CRUD REST API та документація Swagger UI</h1>
+      <p>Повна реалізація <code>GET</code>, <code>POST</code>, <code>PUT</code> та <code>DELETE</code> для ресурсу <code>TodoItem</code> без бази даних із автоматичною документацією OpenAPI на <code>/api-docs</code>.</p>
+    </header>
+
+    <section class="paper-panel">
+      <h2>Інтерактивний CRUD-клієнт</h2>
+
+      <div class="switcher-bar">
+        <input type="text" id="serverUrl" class="url-input" value="http://localhost:3000" placeholder="http://localhost:3000 або https://...onrender.com">
+        <button type="button" class="btn-outline" onclick="setUrl('http://localhost:3000')">Локальний</button>
+        <button type="button" class="btn-outline" onclick="setUrl('https://kozak-web-lab11.onrender.com')">Render Cloud</button>
+        <button type="button" class="btn-editorial" style="background: var(--teal);" onclick="openDocs()">Swagger UI (/api-docs) ↗</button>
+      </div>
+
+      <div class="route-item">
+        <div>
+          <span class="method-pill pill-get">GET</span>
+          <span class="route-path">/api/v1/todoItem</span>
+        </div>
+        <button type="button" class="btn-editorial" onclick="runReq('GET', '/api/v1/todoItem')">Отримати список →</button>
+      </div>
+
+      <div class="route-item">
+        <div>
+          <span class="method-pill pill-get">GET</span>
+          <span class="route-path">/api/v1/todoItem/:id</span>
+        </div>
+        <div class="inline-ctrl">
+          <input id="getId" class="id-box" value="1" aria-label="ID для GET">
+          <button type="button" class="btn-editorial" onclick="runReq('GET', '/api/v1/todoItem/' + encodeURIComponent(document.getElementById('getId').value))">Знайти →</button>
+        </div>
+      </div>
+
+      <div class="route-item">
+        <div>
+          <span class="method-pill pill-post">POST</span>
+          <span class="route-path">/api/v1/todoItem</span>
+        </div>
+        <button type="button" class="btn-editorial" style="background: var(--teal);" onclick="runReq('POST', '/api/v1/todoItem', true)">Створити (201) →</button>
+      </div>
+
+      <div class="route-item">
+        <div>
+          <span class="method-pill pill-put">PUT</span>
+          <span class="route-path">/api/v1/todoItem/:id</span>
+        </div>
+        <div class="inline-ctrl">
+          <input id="putId" class="id-box" value="1" aria-label="ID для PUT">
+          <button type="button" class="btn-editorial" style="background: var(--ochre);" onclick="runReq('PUT', '/api/v1/todoItem/' + encodeURIComponent(document.getElementById('putId').value), true)">Оновити (200) →</button>
+        </div>
+      </div>
+
+      <div class="route-item">
+        <div>
+          <span class="method-pill pill-del">DELETE</span>
+          <span class="route-path">/api/v1/todoItem/:id</span>
+        </div>
+        <div class="inline-ctrl">
+          <input id="delId" class="id-box" value="1" aria-label="ID для DELETE">
+          <button type="button" class="btn-editorial" style="background: var(--danger);" onclick="runReq('DELETE', '/api/v1/todoItem/' + encodeURIComponent(document.getElementById('delId').value))">Видалити (204) →</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <label for="bodyInput" style="display:block; font-family:var(--font-mono); font-size:12px; color:var(--ink-muted); margin-bottom:6px;">Тіло JSON (POST / PUT):</label>
+        <textarea id="bodyInput" class="json-area">{
+  "userId": 12,
+  "title": "Перевірити CRUD через Swagger",
+  "description": "Тестовий запит для лабораторної роботи №11",
+  "tag": "Навчання",
+  "deadline": "2026-12-22",
+  "isDone": false
+}</textarea>
+      </div>
+
+      <div id="previewPane" class="preview-pane">
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+          <strong id="statusText">Очікування...</strong>
+          <span id="timeText" style="font-family: var(--font-mono); color: var(--ink-soft);"></span>
+        </div>
+        <pre class="mono-box" id="responseBody"></pre>
+      </div>
+    </section>
+
+    <section class="paper-panel">
+      <h2>Запуск та розгортання</h2>
+      <pre class="mono-box">cd lab11
+npm install
+npm run dev
+# Swagger UI: http://localhost:3000/api-docs</pre>
+    </section>
+  </main>
+
+  <script>
+    function baseUrl() {
+      return document.getElementById('serverUrl').value.trim().replace(/\/$/, '');
+    }
+    function setUrl(u) {
+      document.getElementById('serverUrl').value = u;
+    }
+    function openDocs() {
+      window.open(baseUrl() + '/api-docs', '_blank', 'noopener,noreferrer');
+    }
+    async function runReq(method, path, withBody = false) {
+      const fullUrl = baseUrl() + path;
+      const pane = document.getElementById('previewPane');
+      const statusText = document.getElementById('statusText');
+      const timeText = document.getElementById('timeText');
+      const bodyEl = document.getElementById('responseBody');
+
+      pane.classList.add('is-open');
+      statusText.textContent = `${method} ${fullUrl}`;
+      bodyEl.textContent = 'Виконання запиту...';
+
+      const opts = { method, headers: { Accept: 'application/json' } };
+      if (withBody) {
+        opts.headers['Content-Type'] = 'application/json';
+        opts.body = document.getElementById('bodyInput').value;
+      }
+
+      const t0 = performance.now();
+      try {
+        const res = await fetch(fullUrl, opts);
+        const ms = Math.round(performance.now() - t0);
+        timeText.textContent = `${ms} мс · HTTP ${res.status}`;
+        if (res.status === 204) {
+          statusText.textContent = 'Успіх · HTTP 204 No Content';
+          bodyEl.textContent = '(Тіло відповіді відсутнє)';
+          return;
+        }
+        const txt = await res.text();
+        const ct = res.headers.get('content-type') || '';
+        statusText.textContent = `HTTP ${res.status} ${res.statusText}`;
+        bodyEl.textContent = ct.includes('json') && txt ? JSON.stringify(JSON.parse(txt), null, 2) : txt;
+      } catch (err) {
+        const ms = Math.round(performance.now() - t0);
+        timeText.textContent = `${ms} мс`;
+        statusText.textContent = 'Помилка підключення';
+        bodyEl.textContent = `Не вдалося підключитися до ${fullUrl}\n${err.message}`;
+      }
+    }
+  </script>
+</body>
+</html>

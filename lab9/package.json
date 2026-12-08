@@ -9,7 +9,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
-  "author": "Віктор Цвик (КН-310)",
+  "author": "Козак Максим (КН-310)",
   "private": true,
   "packageManager": "npm@11.9.0",
   "dependencies": {

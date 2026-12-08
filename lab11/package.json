@@ -1,0 +1,19 @@
+{
+  "name": "kozak-todo-rest-api",
+  "version": "1.0.0",
+  "description": "Лабораторна робота №11: CRUD REST API на Express.js та Swagger UI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["express", "rest-api", "swagger", "openapi", "nodejs"],
+  "author": "Козак Максим (КН-310)",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
