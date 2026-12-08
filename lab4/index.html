@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №4 — Функції у JavaScript</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .fn-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .fn-table th,
+    .fn-table td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .fn-table th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      background: var(--surface-warm);
+    }
+    .fn-idx {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 600;
+      width: 48px;
+    }
+    .fn-res {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--teal);
+    }
+    .fn-table code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--paper);
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+    .playground-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      margin-bottom: 14px;
+    }
+    .field-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-mini label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .field-mini input {
+      width: 96px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      background: var(--surface-warm);
+    }
+    .table-scroll {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <nav class="subpage-bar">
+    <div class="subpage-bar__inner">
+      <div class="subpage-crumbs">
+        <a href="../index.html">← Портфоліо</a>
+        <span>/</span>
+        <span>Лабораторна робота №4</span>
+      </div>
+      <a href="https://github.com/mkozak2024-bit/web-it-college/tree/main/lab4" target="_blank" rel="noopener noreferrer" class="btn-outline">Код на GitHub ↗</a>
+    </div>
+  </nav>
+
+  <main class="subpage-wrap">
+    <header class="subpage-hero">
+      <span class="hero-kicker">JavaScript ES6+ · Козак Максим (КН-310, ID #12)</span>
+      <h1>Робота з функціями у JavaScript</h1>
+      <p>Оголошення функцій, функціональні вирази, стрілочні функції, рекурсія, замикання та функції вищого порядку.</p>
+    </header>
+
+    <section class="paper-panel">
+      <h2>Варіант 1 — Базові функції, гармонічний ряд і множники</h2>
+      <div class="table-scroll">
+        <table class="fn-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Завдання</th>
+              <th>Виклик</th>
+              <th>Результат</th>
+            </tr>
+          </thead>
+          <tbody id="v1-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="paper-panel">
+      <h2>Варіант 2 — Прогресія, дільники та операції</h2>
+      <div class="table-scroll">
+        <table class="fn-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Завдання</th>
+              <th>Виклик</th>
+              <th>Результат</th>
+            </tr>
+          </thead>
+          <tbody id="v2-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="paper-panel">
+      <h2>Інтерактивна перевірка функцій</h2>
+      <div class="playground-row">
+        <div class="field-mini">
+          <label for="inputN">n (1..30)</label>
+          <input id="inputN" type="number" value="6" min="1" max="30">
+        </div>
+        <div class="field-mini">
+          <label for="inputA">a</label>
+          <input id="inputA" type="number" value="4">
+        </div>
+        <div class="field-mini">
+          <label for="inputB">b (r)</label>
+          <input id="inputB" type="number" value="2">
+        </div>
+        <button type="button" id="runInteractive" class="btn-editorial">Обчислити →</button>
+      </div>
+      <pre class="mono-box" id="interactiveOut">Натисніть «Обчислити», щоб перевірити функції на власних параметрах.</pre>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
