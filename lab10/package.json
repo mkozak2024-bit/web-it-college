@@ -1,0 +1,14 @@
+{
+  "name": "kozak-todo-http-server",
+  "version": "1.0.0",
+  "description": "Лабораторна робота №10: Серверний застосунок на Node.js",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["nodejs", "http", "rest-api", "cors"],
+  "author": "Козак Максим (КН-310)",
+  "license": "ISC"
+}

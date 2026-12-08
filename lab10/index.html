@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №10 — Node.js HTTP Server</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .switcher-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--surface-warm);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .url-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: #fff;
+    }
+    .route-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 10px;
+    }
+    .method-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+      margin-right: 8px;
+    }
+    .pill-get { background: var(--teal-soft); color: var(--teal); }
+    .pill-opt { background: var(--ochre-soft); color: var(--ochre); }
+    .route-path {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+    .preview-pane { display: none; margin-top: 16px; }
+    .preview-pane.is-open { display: block; }
+  </style>
+</head>
+<body>
+  <nav class="subpage-bar">
+    <div class="subpage-bar__inner">
+      <div class="subpage-crumbs">
+        <a href="../index.html">← Портфоліо</a>
+        <span>/</span>
+        <span>Лабораторна робота №10</span>
+      </div>
+      <a href="https://github.com/mkozak2024-bit/web-it-college/tree/main/lab10" target="_blank" rel="noopener noreferrer" class="btn-outline">Код на GitHub ↗</a>
+    </div>
+  </nav>
+
+  <main class="subpage-wrap">
+    <header class="subpage-hero">
+      <span class="hero-kicker">Node.js HTTP & CORS · Козак Максим (КН-310, ID #12)</span>
+      <h1>Серверний застосунок на Node.js</h1>
+      <p>Реалізація HTTP-сервера на вбудованому модулі <code>http</code>, ES Modules, CORS та віддача масиву <code>TodoItem</code> у JSON.</p>
+    </header>
+
+    <section class="paper-panel">
+      <h2>Тестування HTTP-ендпоінтів</h2>
+      <div class="switcher-bar">
+        <input type="text" id="serverUrl" class="url-input" value="http://localhost:3000" placeholder="http://localhost:3000 або https://...onrender.com">
+        <button type="button" class="btn-outline" onclick="setUrl('http://localhost:3000')">Локальний</button>
+        <button type="button" class="btn-outline" onclick="setUrl('https://kozak-web-lab10.onrender.com')">Render Cloud</button>
+      </div>
+
+      <div class="route-item">
+        <div>
+          <span class="method-pill pill-get">GET</span>
+          <span class="route-path">/</span>
+          <span style="color: var(--ink-muted); font-size: 13px; margin-left: 8px;">HTML-перевірка роботи сервера</span>
+        </div>
+        <button type="button" class="btn-editorial" onclick="callApi('/')">Перевірити →</button>
+      </div>
+
+      <div class="route-item">
+        <div>
+          <span class="method-pill pill-get">GET</span>
+          <span class="route-path">/api/v1/todoItem</span>
+          <span style="color: var(--ink-muted); font-size: 13px; margin-left: 8px;">JSON-список завдань (userId: 12)</span>
+        </div>
+        <button type="button" class="btn-editorial" onclick="callApi('/api/v1/todoItem')">Отримати JSON →</button>
+      </div>
+
+      <div class="route-item">
+        <div>
+          <span class="method-pill pill-opt">OPTIONS</span>
+          <span class="route-path">/api/v1/todoItem</span>
+          <span style="color: var(--ink-muted); font-size: 13px; margin-left: 8px;">Preflight CORS відповідь</span>
+        </div>
+        <span class="method-pill pill-get">204 No Content</span>
+      </div>
+
+      <div id="previewPane" class="preview-pane">
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+          <strong id="statusText">Очікування...</strong>
+          <span id="timeText" style="font-family: var(--font-mono); color: var(--ink-soft);"></span>
+        </div>
+        <pre class="mono-box" id="responseBody"></pre>
+      </div>
+    </section>
+
+    <section class="paper-panel">
+      <h2>Локальний запуск та деплой на Render</h2>
+      <pre class="mono-box">cd lab10
+npm start
+# http://localhost:3000/api/v1/todoItem</pre>
+      <p style="margin: 12px 0 0; font-size: 14px; color: var(--ink-muted);">
+        Для розгортання на Render.com у репозиторії підготовлено кореневий <code>render.yaml</code> (Root Directory: <code>lab10</code>, Start Command: <code>node server.js</code>).
+      </p>
+    </section>
+  </main>
+
+  <script>
+    function setUrl(u) {
+      document.getElementById('serverUrl').value = u;
+    }
+    async function callApi(path) {
+      const base = document.getElementById('serverUrl').value.trim().replace(/\/$/, '');
+      const fullUrl = base + path;
+      const pane = document.getElementById('previewPane');
+      const statusText = document.getElementById('statusText');
+      const timeText = document.getElementById('timeText');
+      const bodyEl = document.getElementById('responseBody');
+
+      pane.classList.add('is-open');
+      statusText.textContent = `Запит: GET ${fullUrl}`;
+      bodyEl.textContent = 'Завантаження...';
+      const t0 = performance.now();
+
+      try {
+        const res = await fetch(fullUrl);
+        const ms = Math.round(performance.now() - t0);
+        timeText.textContent = `${ms} мс · HTTP ${res.status}`;
+        const ct = res.headers.get('content-type') || '';
+        const txt = await res.text();
+        statusText.textContent = `Відповідь HTTP ${res.status} (${ct.includes('json') ? 'JSON' : 'HTML'})`;
+        bodyEl.textContent = ct.includes('json') ? JSON.stringify(JSON.parse(txt), null, 2) : txt;
+      } catch (err) {
+        const ms = Math.round(performance.now() - t0);
+        timeText.textContent = `${ms} мс`;
+        statusText.textContent = 'Помилка підключення';
+        bodyEl.textContent = `Сервер недоступний за адресою ${fullUrl}.\nЗапустіть "npm start" у lab10 або підключіть Render URL.\n${err.message}`;
+      }
+    }
+  </script>
+</body>
+</html>
