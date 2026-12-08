@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №3 — Новини університету (CSS Grid + SCSS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__brand">
+        <img src="images/lpnu-logo.svg" alt="НУ Львівська політехніка">
+        <span>Львівська політехніка · Новини</span>
+      </div>
+      <nav class="topbar__nav">
+        <a href="../index.html" class="topbar__link">← На головну</a>
+        <a href="https://github.com/mkozak2024-bit/web-it-college/tree/main/lab3" target="_blank" rel="noopener noreferrer" class="topbar__link topbar__link--accent">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="editorial-header">
+      <div>
+        <span class="editorial-header__kicker">Лабораторна робота №3 · CSS Grid & SCSS</span>
+        <h1 class="editorial-header__title">Новини університету</h1>
+      </div>
+      <div class="editorial-header__meta">Mobile 1 col · Tablet 2 cols · Desktop 4 cols</div>
+    </div>
+
+    <section class="news-grid" aria-label="Стрічка новин">
+      <article class="news-card">
+        <div class="news-card__media">
+          <img class="news-card__img" src="images/news_1.jpg" alt="Наукова подія у Львівській політехніці">
+          <span class="news-card__badge">Освіта</span>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">18 верес. 2026 · 23:05</span>
+          <h3 class="news-card__title">Студенти ІТ-спеціальностей презентували нові вебрішення на осінньому хакатоні</h3>
+          <div class="news-card__footer">Детальніше →</div>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__media">
+          <img class="news-card__img" src="images/news_2.jpg" alt="Міжнародна співпраця">
+          <span class="news-card__badge">Наука</span>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">18 верес. 2026 · 16:10</span>
+          <h3 class="news-card__title">Відкриття оновленої лабораторії хмарних технологій та програмної інженерії</h3>
+          <div class="news-card__footer">Детальніше →</div>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__media">
+          <img class="news-card__img" src="images/news_3.jpg" alt="Партнерська програма">
+          <span class="news-card__badge">Партнерство</span>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">18 верес. 2026 · 15:33</span>
+          <h3 class="news-card__title">Університет розширює дуальні програми стажування з українськими технологічними компаніями</h3>
+          <div class="news-card__footer">Детальніше →</div>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__media">
+          <img class="news-card__img" src="images/news_4.jpg" alt="Академічна мобільність">
+          <span class="news-card__badge">Erasmus+</span>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">18 верес. 2026 · 14:26</span>
+          <h3 class="news-card__title">Стартував прийом заявок на семестровий обмін у технічних університетах ЄС</h3>
+          <div class="news-card__footer">Детальніше →</div>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__media">
+          <img class="news-card__img" src="images/news_5.jpg" alt="Конференція молодих дослідників">
+          <span class="news-card__badge">Конференція</span>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">18 верес. 2026 · 12:20</span>
+          <h3 class="news-card__title">Міжнародна конференція з кібербезпеки та сучасних мережевих архітектур</h3>
+          <div class="news-card__footer">Детальніше →</div>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__media">
+          <img class="news-card__img" src="images/news_6.jpg" alt="Студентський стартап">
+          <span class="news-card__badge">Стартапи</span>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">18 верес. 2026 · 10:45</span>
+          <h3 class="news-card__title">Команда третьокурсників здобула грант на розвиток освітньої вебплатформи</h3>
+          <div class="news-card__footer">Детальніше →</div>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__media">
+          <img class="news-card__img" src="images/news_7.jpg" alt="Лекція запрошеного експерта">
+          <span class="news-card__badge">Події</span>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">18 верес. 2026 · 09:42</span>
+          <h3 class="news-card__title">Відкрита лекція з архітектури високонавантажених фронтенд-застосунків</h3>
+          <div class="news-card__footer">Детальніше →</div>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-card__media">
+          <img class="news-card__img" src="images/news_8.jpg" alt="Кампус університету">
+          <span class="news-card__badge">Кампус</span>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">18 верес. 2026 · 09:17</span>
+          <h3 class="news-card__title">Оновлення коворкінг-простору для командної проєктної роботи студентів</h3>
+          <div class="news-card__footer">Детальніше →</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>Виконав: Козак Максим · КН-310 (ID #12)</span>
+    <a href="../index.html">Повернутися до портфоліо →</a>
+  </footer>
+</body>
+</html>
